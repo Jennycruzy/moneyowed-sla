@@ -83,7 +83,15 @@ To reach this miner directly, pin miner `2611217`. Without a pin, Telegraph rout
 
 ## Evaluators: for judges
 
-**What was contributed:** 443 preference pairs, signed and uploaded to three Telegraph testnet evaluation pools, all accepted and admitted, none rejected:
+**What was contributed:** 443 preference pairs, signed and uploaded to three Telegraph testnet evaluation pools. On 1 Dec 2026 all 443 are `eligible`, none rejected, and all three pools have **active snapshots that Telegraph uses to rank miners**:
+
+| Pool | Our eligible rows | Rows in the active snapshot | Submitters | Active since |
+|---|---|---|---|---|
+| `SLA_COMPLIANCE_GENERAL` | 145 | 386 | 3 | epoch 62 |
+| `SERVER_UPTIME_MONITOR_GENERAL` | 160 | 344 | 4 | epoch 60 |
+| `API_HEALTH_CHECK_GENERAL` | 138 | 336 | 4 | epoch 58 |
+
+So our rows are 38%, 47% and 41% of the material those rankings now draw on. By intent:
 - `SLA_COMPLIANCE_GENERAL`: 145 (115 monthly, 30 quarterly)
 - `SERVER_UPTIME_MONITOR_GENERAL`: 160
 - `API_HEALTH_CHECK_GENERAL`: 138
@@ -102,7 +110,7 @@ curl -s "https://devnode.telegraphprotocol.com/api/evalpool/status?intent_id=SLA
 | **Measurement validity, quality discrimination, and baseline evidence** | Each pair puts the right answer (counted the way the SLA defines downtime) against a plausible wrong one built with a named counting mistake: whole incident at any status, every major incident on the page, the last 90 days instead of the period, a flat 100%, one month for a quarter, title search, or a real wrong answer from the network. In **88 of 145** pairs the verdict flips. **Baselines** ([evaluator/stats.json](evaluator/stats.json)): "longer answer wins" picks right 52% of the time, "higher uptime wins" 62%, "says SLA met" 41%. Only checking the number against the incidents and period scores well. Six rows were also counted by hand before the engine ran. |
 | **Integrity and robustness** | The rows are not published, so the hidden test half stays hidden. The generator scripts are private for the same reason and available to judges on request. No two questions are more than 80% alike. The wrong answers have the same format and length as the right ones (the longer answer is the right one only 52% of the time). Wrong uptimes are too high in 55 pairs and too low in 90. Conflict of interest is disclosed in [METHOD.md](evaluator/METHOD.md#disclosure). |
 | **Reproducibility and protocol compatibility** | Uploaded through the documented `POST /api/evalpool/submissions` with an EIP-191 signature. [evaluator/receipts.json](evaluator/receipts.json) has each upload's body SHA-256 and the node's reply (115 + 30 received, accepted and admitted, 0 rejected), plus every row's hash and state. Checker: [evaluator/check.py](evaluator/check.py). Signed upload: [evaluator/upload.mjs](evaluator/upload.mjs). |
-| **Useful evaluation coverage and demonstrated improvement** | Three pools, and SLA_COMPLIANCE is mandatory for two missions. A pool's questions are used once 5 contributors have added material: ours is the 2nd contributor for SLA, the 3rd for uptime and the 4th for API health. No scoring module is registered for SLA_COMPLIANCE yet. At the last scored epoch, the #1-ranked SLA miner (score 0.9985) answered 2 of our 17 hand-counted vendor-months and got 0 right. These pairs teach the opposite: the right number for the period asked, over a well-formatted wrong one. |
+| **Useful evaluation coverage and demonstrated improvement** | Three pools, and SLA_COMPLIANCE is mandatory for two missions. All three pools now have active snapshots used for ranking (SLA from epoch 62, uptime from 60, API health from 58), and our rows are 38%, 47% and 41% of them. We were the 2nd contributor for SLA, the 3rd for uptime and the 4th for API health, so our material helped each pool reach the number of contributors it needed to go live. No scoring module is registered for SLA_COMPLIANCE yet. At the last scored epoch, the #1-ranked SLA miner (score 0.9985) answered 2 of our 17 hand-counted vendor-months and got 0 right. These pairs teach the opposite: the right number for the period asked, over a well-formatted wrong one. |
 | **Documentation and integration clarity** | [evaluator/METHOD.md](evaluator/METHOD.md): questions, right answers, each wrong method with counts, shortcuts tested, what stays private and why, limits. |
 | **Organic growth, education, and developer activation** | [Add SLA pairs of your own](#add-sla-pairs-of-your-own) below. |
 
