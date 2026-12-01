@@ -53,4 +53,4 @@ python3 score.py pairs.jsonl scores.jsonl        # the GENERIC scorer, CPU is fi
 python3 summary.py scores.jsonl
 ```
 
-Reported to Telegraph in the bounties repository.
+Reported to Telegraph: https://github.com/telegraphprotocol/bounties/issues/248
