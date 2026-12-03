@@ -7,7 +7,7 @@ Two Telegraph Hackathon Season II entries built around one question, *did this v
 | **Miners / Providers** | Miner `6198` (`moneyowed-sla`; YAML id `2611217`, the number Telegraph used until 3 Dec 2026), live and registered for 4 intents | [Miners: for judges](#miners-for-judges) |
 | **Evaluators** | 443 preference pairs in 3 evaluation pools: 145 SLA, 160 uptime, 138 API health | [Evaluators: for judges](#evaluators-for-judges) |
 
-**Network:** Telegraph testnet (Ethereum Sepolia). Nothing here is a mainnet or production claim.
+**Network:** Telegraph testnet. The miner is registered on Ethereum Sepolia; buyers pay it through Telegraph's own payment offer, which on 3 Dec 2026 took Telegraph escrow (Ethereum Sepolia), USDC on Base Sepolia or USDC on Solana devnet. MONEY OWED itself now pays in USDC on Solana devnet ([a transaction](https://explorer.solana.com/tx/cw4LqRCmw5S3mXMPBruaC5jxx1cwKn2M8X2KLjfGsRw9ShxxHLL9rDxSDub12RuKrf4FrP7wsAHQW5Mid3BD7JW?cluster=devnet)). Nothing here is a mainnet or production claim.
 **The app that uses both:** [MONEY OWED](https://moneyowed.38-49-216-59.sslip.io) (Apps & Agents track, Mission 15) finds the service credits vendors owe their customers. It has its own repository and entry.
 
 ## Why this intent matters
