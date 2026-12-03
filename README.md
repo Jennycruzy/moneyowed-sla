@@ -4,7 +4,7 @@ Two Telegraph Hackathon Season II entries built around one question, *did this v
 
 | Track | Entry | Start here |
 |---|---|---|
-| **Miners / Providers** | Miner `2611217` (`moneyowed-sla`), live and registered for 4 intents | [Miners: for judges](#miners-for-judges) |
+| **Miners / Providers** | Miner `6198` (`moneyowed-sla`; YAML id `2611217`, the number Telegraph used until 3 Dec 2026), live and registered for 4 intents | [Miners: for judges](#miners-for-judges) |
 | **Evaluators** | 443 preference pairs in 3 evaluation pools: 145 SLA, 160 uptime, 138 API health | [Evaluators: for judges](#evaluators-for-judges) |
 
 **Network:** Telegraph testnet (Ethereum Sepolia). Nothing here is a mainnet or production claim.
@@ -77,7 +77,7 @@ Through Telegraph, ask `SLA_COMPLIANCE_GENERAL` with two strings:
 { "intent": "SLA_COMPLIANCE_GENERAL", "params": { "service": "github actions", "period": "2026-10" } }
 ```
 
-To reach this miner directly, pin miner `2611217`. Without a pin, Telegraph routes by ranking. Good inputs: `"jira premium"`, `"Amazon EC2 us-east-1"`, `"Azure Virtual Machines East US"`, `"2026-Q3"`, `"2026-09-01 to 2026-09-30"`. AWS, Google Cloud and Azure need one service and one region. To check our numbers yourself, run `node miner/accuracy-check.mjs` (Node 18+, no install).
+To reach this miner directly, pin miner `6198` (`POST https://devnode.telegraphprotocol.com/engine/v1/ask/6198`). Telegraph used the YAML id `2611217` until 3 Dec 2026. Without a pin, Telegraph routes by ranking. Good inputs: `"jira premium"`, `"Amazon EC2 us-east-1"`, `"Azure Virtual Machines East US"`, `"2026-Q3"`, `"2026-09-01 to 2026-09-30"`. AWS, Google Cloud and Azure need one service and one region. To check our numbers yourself, run `node miner/accuracy-check.mjs` (Node 18+, no install).
 
 ---
 

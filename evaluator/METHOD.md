@@ -66,7 +66,7 @@ The only way to score well is to check the number against the incidents and the 
 
 ## Disclosure
 
-The same team runs an SLA miner on this intent (miner 2611217, see [../miner](../miner)). The right answers follow that miner's counting rule. That rule follows the SLA text: covered service, down not degraded, the billing period. Each wrong answer is a named counting mistake, not another team's miner. The only exception is the three real network answers, which are included anonymously.
+The same team runs an SLA miner on this intent (miner 6198, YAML id 2611217, see [../miner](../miner)). The right answers follow that miner's counting rule. That rule follows the SLA text: covered service, down not degraded, the billing period. Each wrong answer is a named counting mistake, not another team's miner. The only exception is the three real network answers, which are included anonymously.
 
 ## Limits
 
